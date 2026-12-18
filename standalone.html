@@ -1,0 +1,2245 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#083e3a" />
+    <meta
+      name="description"
+      content="Explore AQA A-level Chemistry with interactive models, practical investigations and a personal lab notebook."
+    />
+    <title>Ayman’s ChemLab · AQA 7405</title>
+    <style>* {
+  box-sizing: border-box;
+}
+:root {
+  --bg: #f5f8f7;
+  --paper: white;
+  --ink: #102f32;
+  --muted: #53696e;
+  --green: #006f60;
+  --line: #dae4e1;
+  --soft: #dff5ec;
+  --curve: #008374;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0c1d23;
+  --paper: #132c31;
+  --ink: #edf9f6;
+  --muted: #b1c9c8;
+  --green: #74e8cb;
+  --line: #315055;
+  --soft: #204842;
+  --curve: #68ebd2;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.5 "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+.wrap {
+  width: min(1184px, 92%);
+  margin: auto;
+}
+header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
+}
+.row,
+nav,
+.brand,
+.filters,
+button,
+.btn,
+.search,
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.row {
+  justify-content: space-between;
+}
+.brand {
+  font-size: 23px;
+  letter-spacing: -1px;
+  font-weight: 750;
+  gap: 0;
+  color: var(--ink);
+}
+em {
+  font-style: normal;
+  color: var(--green);
+}
+#logo {
+  background: #007563;
+  border-radius: 12px;
+  padding: 7px;
+  margin-right: 10px;
+  color: white;
+}
+svg {
+  display: block;
+  width: 100%;
+}
+.ico {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+#logo svg {
+  width: 25px;
+  height: 25px;
+}
+a {
+  text-decoration: none;
+  color: var(--green);
+}
+button,
+.btn,
+select,
+input,
+textarea,
+.search {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  color: inherit;
+  padding: 10px 14px;
+  background: var(--paper);
+  max-width: 100%;
+}
+button,
+.btn,
+select,
+nav a {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  justify-content: center;
+}
+nav a {
+  padding: 25px 12px 22px;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+nav a.active {
+  color: var(--green);
+  border-color: var(--green);
+}
+#theme {
+  padding: 10px;
+  border-radius: 50%;
+}
+button:hover,
+.btn:hover,
+select:hover,
+.search:focus-within {
+  border-color: var(--green);
+}
+:focus-visible {
+  outline: 3px solid #dd8832;
+  outline-offset: 2px;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 83% 80%, #10605c, transparent 47%),
+    linear-gradient(110deg, #092f35, #074844);
+  color: white;
+  padding: 34px 4%;
+  margin-bottom: 30px;
+}
+.hero > svg {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 49%;
+  height: 100%;
+  z-index: -1;
+}
+.hero p {
+  color: #d0e8e4;
+  font-size: 17px;
+  max-width: 49%;
+  margin: 12px 0 22px;
+}
+.kicker,
+.tag {
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.hero .kicker {
+  color: #8af4cd;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 12px;
+}
+h1 {
+  font-size: clamp(32px, 4vw, 54px);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  margin: 10px 0;
+}
+.hero h1 span {
+  color: #81f4cc;
+}
+h2 {
+  letter-spacing: -0.035em;
+  font-size: 26px;
+  margin: 0;
+}
+h3 {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+  line-height: 1.26;
+}
+.stats {
+  font-size: 14px;
+  gap: 18px;
+  color: #d2e8e6;
+}
+.stats b {
+  color: white;
+  font-size: 17px;
+  margin-right: 4px;
+}
+.stats span + span {
+  border-left: 1px solid #ffffff40;
+  padding-left: 18px;
+}
+.row.title {
+  margin: 24px 0 16px;
+}
+.search {
+  width: min(330px, 100%);
+  color: var(--muted);
+  padding: 9px 13px;
+  flex-wrap: nowrap;
+}
+.search input {
+  border: none;
+  padding: 0;
+  width: 100%;
+  font-size: 15px;
+  outline: none;
+}
+.filters {
+  margin: 0 0 20px;
+  gap: 8px;
+}
+.filters button {
+  border-radius: 28px;
+  padding: 8px 16px;
+  color: var(--muted);
+}
+.on,
+.go,
+.filters .on {
+  background: #007666;
+  color: white;
+  border-color: transparent;
+}
+.go:hover,
+.on:hover {
+  background: #05594d;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 19px;
+}
+.tile,
+section,
+details {
+  position: relative;
+  border-radius: 17px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  box-shadow: 0 3px 6px #14282604;
+}
+.tile {
+  transition: 0.2s;
+}
+.tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #12332210;
+  border-color: #8dc5b7;
+}
+.tile a {
+  display: block;
+  color: inherit;
+  height: 100%;
+}
+.tile a:focus-visible {
+  outline-offset: -4px;
+}
+.tile .art {
+  height: 145px;
+}
+.tile .copy {
+  padding: 16px 18px 20px;
+}
+.tile h3 {
+  margin: 7px 0;
+}
+.tile p,
+small,
+footer,
+.muted,
+.back,
+summary {
+  color: var(--muted);
+}
+.tile p {
+  margin: 0;
+  font-size: 14px;
+}
+.tag {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.tag.c2 {
+  color: #526ad1;
+}
+.tag.c3 {
+  color: #9454ad;
+}
+.dark .tag {
+  color: var(--green);
+}
+.bookmark,
+.badge {
+  position: absolute;
+  top: 12px;
+  background: #ffffffea;
+  color: #183c42;
+  z-index: 1;
+}
+.bookmark {
+  right: 12px;
+  padding: 7px;
+  border-radius: 50%;
+  border: none;
+}
+.bookmark.on {
+  color: #007565;
+  background: #fff;
+}
+.on .ico.icon-book {
+  fill: currentColor;
+}
+.badge {
+  left: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 7px;
+  padding: 4px 9px;
+}
+footer.wrap {
+  margin-top: 50px;
+  padding: 24px 0 42px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+section,
+details {
+  padding: 22px;
+  margin-top: 16px;
+}
+.lab {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+}
+.lab > div {
+  min-width: 0;
+}
+section .art {
+  height: 200px;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 13px 0;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: #008c76;
+  padding: 0;
+  cursor: pointer;
+}
+input[type="number"] {
+  width: 100px;
+  padding: 6px;
+}
+select,
+textarea {
+  width: 100%;
+  margin-top: 6px;
+}
+output {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--green);
+  overflow-wrap: anywhere;
+}
+blockquote {
+  margin: 14px 0;
+  padding: 14px;
+  background: var(--soft);
+  border-radius: 12px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+details p {
+  margin: 12px 0 0;
+}
+.scroll {
+  overflow: auto;
+  max-height: 350px;
+  margin: 12px 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+}
+td,
+th {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+}
+#plot {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+#feedback {
+  margin-top: 10px;
+}
+.progress {
+  font-size: 14px;
+  color: var(--muted);
+}
+progress {
+  accent-color: #008673;
+  display: block;
+  width: 165px;
+  height: 10px;
+}
+@media (max-width: 1050px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  nav a {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 850px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lab {
+    display: block;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+  nav a {
+    padding: 8px 0 12px;
+    font-size: 13px;
+  }
+  header {
+    padding-top: 14px;
+    margin-bottom: 16px;
+  }
+  .hero > svg {
+    width: 46%;
+  }
+  .hero p {
+    font-size: 15px;
+  }
+  .stats {
+    gap: 8px;
+  }
+  .stats span + span {
+    padding-left: 8px;
+  }
+}
+@media (max-width: 640px) {
+  .hero {
+    padding: 22px 20px 152px;
+  }
+  .hero > svg {
+    height: 155px;
+    top: auto;
+    bottom: 0;
+    width: 100%;
+  }
+  .hero p {
+    max-width: none;
+    margin: 10px 0;
+  }
+  .stats {
+    font-size: 12px;
+  }
+  .stats b {
+    font-size: 14px;
+  }
+  nav .ico {
+    display: none;
+  }
+  .grid {
+    gap: 10px;
+  }
+  .tile .copy {
+    padding: 12px;
+  }
+  .tile h3 {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+  .tile .art {
+    height: 114px;
+  }
+  .tile p {
+    font-size: 13px;
+  }
+  .bookmark,
+  .badge {
+    top: 6px;
+  }
+  .badge {
+    left: 6px;
+    font-size: 10px;
+  }
+  .bookmark {
+    right: 6px;
+    padding: 5px;
+  }
+  .filters button {
+    font-size: 13px;
+    padding: 7px 11px;
+  }
+  .search {
+    width: 100%;
+  }
+  .title h2 {
+    font-size: 23px;
+  }
+  section,
+  details {
+    padding: 15px;
+  }
+  .progress progress {
+    width: 110px;
+  }
+  .tag {
+    font-size: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .stats {
+    gap: 4px;
+  }
+  .stats span + span {
+    padding-left: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+.filters button.go {
+  color: white;
+}
+#scene:empty {
+  display: none;
+}
+@media (max-width: 850px) {
+  .lab {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .lab > div {
+    display: contents;
+  }
+  .lab section {
+    order: 3;
+  }
+  .lab > div:first-child > section:first-child {
+    order: 1;
+  }
+  .lab > div:last-child > section:first-child {
+    order: 2;
+  }
+  section .art {
+    height: 146px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a href="#home" class="brand"
+          ><span id="logo"></span>Ayman’s&nbsp;<em>ChemLab</em></a
+        >
+        <nav id="nav"></nav>
+        <button id="theme" aria-label="Toggle dark mode"></button>
+      </div>
+    </header>
+    <main class="wrap" id="main"></main>
+    <footer class="wrap">
+      Ayman’s ChemLab · Independent study resource for
+      <a
+        href="https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405/specification/specification-at-a-glance"
+        >AQA 7405</a
+      >. No AQA endorsement. Models support revision and cannot replace
+      supervised practical work.
+    </footer>
+    <script>const labs = [];
+const input = (name, min, max, step, start) => ({
+  name,
+  min,
+  max,
+  step,
+  start,
+});
+const choice = (name, list, start = 0) => ({
+  ...input(name, 0, list.length - 1, 1, start),
+  list,
+});
+function add(
+  spec,
+  title,
+  art,
+  rp,
+  aim,
+  fields,
+  unit,
+  calc,
+  rule,
+  task,
+  why,
+  answer,
+  axis = 0,
+) {
+  labs.push({
+    id: labs.length + 1,
+    spec: "3." + spec,
+    title,
+    art,
+    rp,
+    aim,
+    fields,
+    unit,
+    calc,
+    rule,
+    task,
+    why,
+    answer,
+    axis,
+  });
+}
+const volume = input("Volume / cm³", 5, 250, 5, 25),
+  mass = input("Mass / g", 0.1, 10, 0.1, 2),
+  temp = input("Temperature / K", 280, 360, 1, 298),
+  time = input("Time / s", 0, 200, 1, 30),
+  concentration = input("Concentration / mol dm⁻³", 0.01, 0.5, 0.01, 0.1),
+  mol = "mol dm⁻³",
+  energy = "kJ mol⁻¹",
+  R = 8.314;
+// Solve the charge balance in pH space. The initial sample is always the weak partner.
+function titrate(v, c, b, mode) {
+  let a = (25 * c) / (25 + v),
+    s = (v * b) / (25 + v),
+    lo = 0,
+    hi = 14;
+  for (let i = 0; i < 55; i++) {
+    let p = (lo + hi) / 2,
+      h = 10 ** -p;
+    let residual =
+      h -
+      1e-14 / h +
+      (mode
+        ? (a * h) / (h + 1e-14 / 1.8e-5) - s
+        : s - (a * 1.74e-5) / (h + 1.74e-5));
+    if (residual > 0) lo = p;
+    else hi = p;
+  }
+  return (lo + hi) / 2;
+}
+add(
+  "1.12",
+  "Acid–base curves",
+  "flask",
+  9,
+  "Trace a titration and locate the steepest change in pH.",
+  [
+    input("Titrant / cm³", 0, 60, 0.05, 12.5),
+    input("Sample / mol dm⁻³", 0.05, 0.2, 0.01, 0.1),
+    input("Titrant / mol dm⁻³", 0.1, 0.25, 0.01, 0.1),
+    choice("25 cm³ sample + titrant", [
+      "Ethanoic acid + NaOH",
+      "Ammonia + HCl",
+    ]),
+  ],
+  "pH",
+  titrate,
+  "At equivalence, c₁V₁ = c₂V₂. This ideal charge-balance model uses Kₐ = 1.74 × 10⁻⁵ or Kᵦ = 1.8 × 10⁻⁵ at 25 °C. The flask colour represents universal indicator.",
+  "Record 24.5, 25 and 25.5 cm³ with the default concentrations. Switch the sample and repeat.",
+  "Why is the first equivalence point above pH 7?",
+  "Ethanoate accepts protons from water, producing OH⁻. Ammonium in the other titration donates protons. Use smaller additions near equivalence.",
+);
+add(
+  "1.4",
+  "Calorimetry",
+  "heat",
+  2,
+  "Measure heat transfer and estimate a molar enthalpy change.",
+  [
+    input("Temperature rise / K", 0.5, 20, 0.1, 6.8),
+    input("Solution mass / g", 25, 150, 1, 50),
+    input("Amount reacted / mmol", 10, 100, 1, 25),
+  ],
+  energy,
+  (t, m, n) => (-4.18 * m * t) / n,
+  "ΔH = −mcΔT / n. Using J and mmol gives kJ mol⁻¹. Assume c = 4.18 J g⁻¹ K⁻¹ and negligible cup heat capacity.",
+  "Compare a 6.8 K rise with 6.0 K at fixed mass and amount.",
+  "How does heat loss bias an exothermic result?",
+  "A smaller measured rise gives a less negative ΔH. Insulate the cup and extrapolate the cooling line back to mixing.",
+);
+const metals = ["Mg", "Zn", "Fe", "Cu", "Ag"],
+  E = [-2.37, -0.76, -0.44, 0.34, 0.8];
+add(
+  "1.11",
+  "Electrochemical cells",
+  "cell",
+  8,
+  "Pair half-cells and predict the signed voltmeter reading.",
+  [choice("Left electrode", metals, 1), choice("Right electrode", metals, 3)],
+  "V",
+  (a, b) => E[b] - E[a],
+  "E° = E°right − E°left with the positive lead on the right. M²⁺/M except Ag⁺/Ag. Standard potentials in V are −2.37, −0.76, −0.44, +0.34, +0.80 in menu order.",
+  "Reverse Zn and Cu. Compare the sign and magnitude.",
+  "Which way do electrons travel for Zn on the left and Cu on the right?",
+  "Zn is oxidised at the negative electrode. Electrons travel through the wire towards Cu. The salt bridge transfers ions.",
+);
+add(
+  "3.16",
+  "Thin-layer chromatography",
+  "tlc",
+  12,
+  "Separate a mixture and compare spot positions with a reference.",
+  [
+    input("Solvent front / mm", 30, 100, 1, 70),
+    choice("Mobile phase", ["Less polar", "More polar"]),
+    choice("Measured spot", ["A", "B", "C"]),
+  ],
+  "Spot / mm",
+  (f, p, i) =>
+    f *
+    [
+      [0.16, 0.42, 0.71],
+      [0.38, 0.68, 0.89],
+    ][p][i],
+  "Rᶠ = spot distance / solvent-front distance from the pencil baseline. Illustrative silica plate with a reference for B.",
+  "Record each spot at 70 mm. Divide by 70 and repeat at 90 mm.",
+  "Does matching the reference prove identity?",
+  "Different compounds can co-migrate. Compare another solvent or use spectroscopy. Mark the front before it evaporates.",
+  0,
+);
+add(
+  "1.2",
+  "Standard solution",
+  "flask",
+  1,
+  "Prepare a virtual sodium carbonate standard.",
+  [
+    input("Na₂CO₃ / g", 0.1, 5, 0.001, 1.325),
+    choice("Flask / cm³", ["100", "250", "500"], 1),
+  ],
+  mol,
+  (m, i) => m / 106 / [0.1, 0.25, 0.5][i],
+  "c = m / (MᵣV), with V in dm³ and anhydrous Na₂CO₃ of Mᵣ 106.0.",
+  "Find the mass for 250 cm³ of 0.100 mol dm⁻³. Transfer all rinsings, make up to the mark and invert to mix.",
+  "What happens if the meniscus is above the line?",
+  "The amount is unchanged but volume is greater, so concentration is lower.",
+);
+add(
+  "1.2",
+  "Carbonate titration",
+  "flask",
+  1,
+  "Use a known standard to determine the concentration of HCl.",
+  [
+    input("Titre / cm³", 10, 50, 0.05, 25),
+    input("Carbonate / mol dm⁻³", 0.01, 0.15, 0.001, 0.05),
+    volume,
+  ],
+  mol,
+  (t, c, v) => (2 * c * v) / t,
+  "Na₂CO₃ + 2HCl → 2NaCl + CO₂ + H₂O. Acid concentration = 2c(carbonate)V(carbonate) / titre. Volume refers to the carbonate aliquot.",
+  "Compare titres 24.95, 25.00 and 26.20 cm³. Use the mean of concordant runs.",
+  "Why rinse the burette with the acid?",
+  "Residual water would dilute the acid and increase the titre. Water in the conical flask leaves the amount of carbonate unchanged.",
+);
+add(
+  "1.5",
+  "Temperature and rate",
+  "heat",
+  3,
+  "Time a fixed endpoint at different temperatures.",
+  [temp, input("Activation energy / kJ mol⁻¹", 20, 90, 1, 50)],
+  "Time / s",
+  (t, e) => 60 * Math.exp(((e * 1000) / R) * (1 / t - 1 / 298)),
+  "t = 60 exp[(Eₐ/R)(1/T − 1/298)]. Illustrative clock with rate proportional to 1/t and a 60 s reference at 298 K.",
+  "Record the time every 5 K from 290 to 320 K. Compare reciprocal times.",
+  "Why keep the endpoint constant?",
+  "A common endpoint corresponds to the same extent of reaction. A higher temperature increases the fraction of collisions above Eₐ.",
+);
+add(
+  "1.9",
+  "Initial rates",
+  "plot",
+  7,
+  "Infer reaction order by doubling one concentration.",
+  [
+    concentration,
+    choice("Order in A", ["Zero", "First", "Second"], 2),
+    input("Rate constant (SI time, mol dm⁻³)", 0.01, 1, 0.01, 0.2),
+  ],
+  "mol dm⁻³ s⁻¹",
+  (c, n, k) => k * c ** n,
+  "Initial rate = k[A]ⁿ. Units of k are (mol dm⁻³)¹⁻ⁿ s⁻¹.",
+  "Double [A] with other controls fixed. Compare ratios for each order.",
+  "Why measure the initial gradient?",
+  "Concentrations are known at the start. The magnitude of the tangent gradient for disappearance of A gives its initial rate of loss.",
+);
+add(
+  "1.9",
+  "Continuous monitoring",
+  "plot",
+  7,
+  "Follow a first-order reactant as it disappears.",
+  [time, concentration, input("k / s⁻¹", 0.005, 0.05, 0.001, 0.02)],
+  mol,
+  (t, c, k) => c * Math.exp(-k * t),
+  "[A] = [A]₀ exp(−kt). Plot ln[A] against time for gradient −k.",
+  "Find two consecutive half-lives. Compare with ln(2)/k.",
+  "How does doubling the starting concentration affect the half-life?",
+  "It stays constant for first-order kinetics. Each halving takes ln(2)/k.",
+);
+add(
+  "3.5",
+  "Distillation",
+  "heat",
+  5,
+  "Track the more volatile product through a model distillation.",
+  [
+    input("Product in liquid / mol %", 0, 100, 1, 30),
+    input("Relative volatility", 1, 10, 0.1, 4),
+  ],
+  "Vapour / mol %",
+  (x, a) => (100 * a * x) / (100 + (a - 1) * x),
+  "For one equilibrium stage y = αx / [1 + (α−1)x] with fractions x and y. Constant relative volatility, no azeotrope.",
+  "Compare vapour and liquid composition. Consider removing an aldehyde as it forms during primary alcohol oxidation.",
+  "Why collect the aldehyde promptly?",
+  "It limits further oxidation to the acid. A thermometer at the take-off measures vapour temperature and the condenser returns vapour to liquid.",
+);
+add(
+  "3.14",
+  "Recrystallisation",
+  "flask",
+  10,
+  "Balance recovery against solvent volume and assess purity.",
+  [
+    input("Solvent / cm³", 10, 60, 1, 20),
+    input("Cold solubility / g per 100 cm³", 0.5, 5, 0.1, 2),
+    input("Product / g", 1, 5, 0.1, 3),
+  ],
+  "Recovered / g",
+  (v, s, m) => Math.max(0, m - (v * s) / 100),
+  "Recovered mass = starting product − mass soluble when cold, minimum zero. Assume complete hot dissolution and no transfer losses.",
+  "Compare melting ranges 120–125 °C and 127–128 °C against a pure reference of 128 °C. Try doubling solvent volume.",
+  "Which sample appears purer?",
+  "The narrow range near 128 °C suggests greater purity. Impurities typically lower and broaden the melting range. More solvent can reduce recovery.",
+);
+add(
+  "3.14",
+  "Liquid purification",
+  "flask",
+  10,
+  "Compare single and repeated solvent extractions.",
+  [
+    input("Total extractant / cm³", 5, 100, 5, 50),
+    input("Equal portions", 1, 6, 1, 2),
+    input("Partition coefficient", 1, 10, 0.5, 3),
+  ],
+  "Recovery / %",
+  (v, n, k) => 100 * (1 - (50 / (50 + (k * v) / n)) ** n),
+  "For 50 cm³ aqueous phase and K = c(org)/c(aq), fraction left = [50/(50+KV/n)]ⁿ. Ideal immiscible phases.",
+  "Compare one 50 cm³ extraction with two 25 cm³ extractions. Consider drying and redistillation of the organic layer.",
+  "Does high recovery guarantee a pure liquid?",
+  "No. Other solutes may partition too. Remove residual water with a suitable drying agent, then assess the boiling range against reference data at the same pressure.",
+  1,
+);
+
+add(
+  "1.1",
+  "Isotope abundance",
+  "atom",
+  0,
+  "Predict the relative atomic mass of chlorine.",
+  [input("³⁵Cl abundance / %", 0, 100, 1, 75)],
+  "Aᵣ",
+  (p) => 37 - 0.02 * p,
+  "Weighted mean = [35p + 37(100−p)] / 100. Approximate isotopic masses.",
+  "Find a ratio giving Aᵣ = 35.5.",
+  "Why is the mean closer to 35?",
+  "The lighter isotope contributes three quarters of the atoms.",
+);
+add(
+  "1.1",
+  "Time of flight",
+  "atom",
+  0,
+  "Compare flight times for ions with equal kinetic energy.",
+  [
+    input("Isotopic mass / u", 1, 200, 1, 24),
+    input("Flight path / m", 0.2, 3, 0.1, 1),
+    input("Kinetic energy / 10⁻¹⁶ J", 1, 8, 0.1, 2),
+  ],
+  "μs",
+  (m, l, e) => 1e6 * l * Math.sqrt((m * 1.661e-27) / (2 * e * 1e-16)),
+  "t = L√(m/2Eₖ). Use kg per ion and J. Field-free drift.",
+  "Quadruple mass at constant energy.",
+  "Why does flight time double?",
+  "At fixed kinetic energy speed is proportional to the inverse square root of mass.",
+);
+add(
+  "1.2",
+  "Ideal gases",
+  "atom",
+  0,
+  "Predict the volume of an ideal gas.",
+  [
+    input("Pressure / kPa", 10, 500, 5, 100),
+    temp,
+    input("Amount / mol", 0.1, 5, 0.1, 1),
+  ],
+  "dm³",
+  (p, t, n) => (n * R * t) / p,
+  "pV = nRT. kPa × dm³ gives J. Use absolute temperature.",
+  "Double pressure then vary temperature.",
+  "When do real gases deviate most?",
+  "High pressures and low temperatures make particle volume and attractions significant.",
+);
+add(
+  "1.4",
+  "Bond enthalpies",
+  "molecule",
+  0,
+  "Estimate ΔH for H₂ + Cl₂ → 2HCl.",
+  [
+    input("H–Cl / kJ mol⁻¹", 400, 460, 1, 431),
+    input("H–H / kJ mol⁻¹", 400, 450, 1, 436),
+    input("Cl–Cl / kJ mol⁻¹", 220, 260, 1, 242),
+  ],
+  energy,
+  (a, b, c) => b + c - 2 * a,
+  "ΔH ≈ Σ bonds broken − Σ bonds formed, all gaseous.",
+  "Increase H–Cl bond strength by 10.",
+  "Why does ΔH decrease by 20?",
+  "Two H–Cl bonds form per reaction, each releasing 10 kJ mol⁻¹ more.",
+);
+add(
+  "1.6",
+  "Equilibrium shift",
+  "plot",
+  0,
+  "Find the equilibrium composition for A + B ⇌ C.",
+  [
+    input("Initial A / mol dm⁻³", 0.1, 3, 0.1, 1),
+    input("Initial B / mol dm⁻³", 0.1, 3, 0.1, 1),
+    input("Kc / dm³ mol⁻¹", 0.1, 20, 0.1, 4),
+  ],
+  "[C] / mol dm⁻³",
+  (a, b, k) =>
+    (2 * a * b) /
+    (a + b + 1 / k + Math.sqrt((a - b) ** 2 + (2 * (a + b)) / k + 1 / k ** 2)),
+  "Initially no C. Solve Kc = x / [(a−x)(b−x)] for x between zero and the smaller starting concentration.",
+  "Hold Kc fixed and add A. Compare [C] with initial B.",
+  "Why does the graph flatten?",
+  "B becomes limiting. More A shifts equilibrium right but cannot produce more C than the original amount of B at constant volume.",
+);
+add(
+  "1.7",
+  "Redox titration",
+  "flask",
+  0,
+  "Determine Fe²⁺ concentration from acidified permanganate.",
+  [
+    input("Titre / cm³", 1, 50, 0.05, 20),
+    input("MnO₄⁻ / mol dm⁻³", 0.005, 0.05, 0.001, 0.02),
+    volume,
+  ],
+  mol,
+  (v, c, a) => (5 * v * c) / a,
+  "MnO₄⁻ + 8H⁺ + 5Fe²⁺ → Mn²⁺ + 4H₂O + 5Fe³⁺. Volume is the iron sample.",
+  "Predict the effect of doubling the iron aliquot on the required titre.",
+  "Why is a separate indicator unnecessary?",
+  "Excess permanganate gives a persistent pale pink colour after all the Fe²⁺ has reacted.",
+);
+add(
+  "1.8",
+  "Gibbs free energy",
+  "plot",
+  0,
+  "Find the temperature where feasibility changes.",
+  [
+    input("Temperature / K", 200, 1200, 5, 300),
+    input("ΔH / kJ mol⁻¹", -200, 200, 1, 90),
+    input("ΔS / J K⁻¹ mol⁻¹", -300, 300, 1, 150),
+  ],
+  energy,
+  (t, h, s) => h - (t * s) / 1000,
+  "ΔG = ΔH − TΔS. Convert entropy to kJ K⁻¹ mol⁻¹. Assume ΔH and ΔS constant.",
+  "Locate ΔG = 0 for the defaults and test either side.",
+  "Does negative ΔG guarantee a rapid reaction?",
+  "No. A large activation barrier can make a feasible process slow.",
+);
+add(
+  "1.10",
+  "Partial pressures",
+  "plot",
+  0,
+  "Evaluate Qp for N₂O₄ ⇌ 2NO₂.",
+  [
+    input("NO₂ mole fraction", 0.01, 0.99, 0.01, 0.4),
+    input("Total pressure / kPa", 10, 500, 5, 100),
+  ],
+  "Qp / kPa",
+  (x, p) => (p * x * x) / (1 - x),
+  "Qp = p(NO₂)² / p(N₂O₄), where pᵢ = xᵢP. Binary mixture. Qp equals Kp at equilibrium.",
+  "Assume Kp = 50 kPa. Find a composition near equilibrium.",
+  "What happens immediately after compression at equilibrium?",
+  "At unchanged fractions Qp rises above Kp. The mixture shifts towards N₂O₄, the side with fewer gas molecules.",
+);
+add(
+  "1.12",
+  "Buffer solutions",
+  "flask",
+  0,
+  "Explore the resistance of an ethanoate buffer to added acid.",
+  [
+    input("HCl added / mmol", 0, 4, 0.1, 1),
+    input("Ethanoate / mmol", 5, 20, 0.5, 10),
+    input("Ethanoic acid / mmol", 5, 20, 0.5, 10),
+  ],
+  "pH",
+  (x, b, a) => 4.76 + Math.log10((b - x) / (a + x)),
+  "pH ≈ pKₐ + log₁₀[(b−x)/(a+x)]. Assume complete reaction with added strong acid and appreciable amounts of both buffer species.",
+  "Compare equal starting amounts of 5 and 20 mmol after adding 4 mmol of HCl.",
+  "Why does the more concentrated buffer resist change better at equal volume?",
+  "The same added amount changes the base to acid ratio by less.",
+);
+add(
+  "2.1",
+  "Period 3 trends",
+  "atom",
+  0,
+  "Investigate the dips in first ionisation energy.",
+  [choice("Element", ["Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar"], 1)],
+  energy,
+  (i) => [496, 738, 578, 787, 1012, 1000, 1251, 1521][i],
+  "Rounded first ionisation energies for gaseous atoms. Consider nuclear charge, shielding and subshell occupancy.",
+  "Compare Mg with Al, then P with S.",
+  "Why are Al and S below the general trend?",
+  "Al loses a higher-energy 3p electron. S has a paired 3p electron subject to additional repulsion.",
+);
+add(
+  "3.2",
+  "Combustion",
+  "molecule",
+  0,
+  "Balance complete combustion of an alkane.",
+  [input("Carbon atoms", 1, 12, 1, 4), input("Alkane / mol", 1, 5, 1, 1)],
+  "O₂ / mol",
+  (n, m) => (m * (3 * n + 1)) / 2,
+  "CₙH₂ₙ₊₂ + (3n+1)/2 O₂ → nCO₂ + (n+1)H₂O.",
+  "Find oxygen demand for two moles of butane.",
+  "What changes in a limited oxygen supply?",
+  "Incomplete combustion can produce carbon monoxide or carbon instead of carbon dioxide.",
+);
+add(
+  "3.12",
+  "Polymer chains",
+  "molecule",
+  0,
+  "Estimate the mass of an addition polymer chain.",
+  [
+    input("Repeat units", 100, 5000, 50, 500),
+    choice("Monomer", ["Ethene", "Propene", "Chloroethene"]),
+  ],
+  "Chain Mᵣ",
+  (n, i) => n * [28, 42, 62.5][i],
+  "Mᵣ ≈ repeat count × monomer Mᵣ. Ignore end groups.",
+  "Switch monomers at fixed chain length.",
+  "Why does the repeat unit retain all atoms?",
+  "Addition opens the π bond and forms new σ bonds without eliminating a small molecule.",
+);
+// Each case is also a blind identification problem with a unique evidence string.
+function deck(spec, title, art, rp, aim, task, rows) {
+  let cases = rows.split(";").map((r) => r.split("|"));
+  add(
+    spec,
+    title,
+    art,
+    rp,
+    aim,
+    [
+      choice(
+        "Select a case",
+        cases.map((r) => r[0]),
+      ),
+    ],
+    "",
+    (i) => cases[i][1],
+    "",
+    task,
+    "",
+    "",
+  );
+  labs.at(-1).cases = cases;
+}
+deck(
+  "2.2",
+  "Group 2 tests",
+  "tube",
+  4,
+  "Compare hydroxide and sulfate solubilities.",
+  "Use both observations together at comparable concentrations. Precipitation depends on concentration.",
+  "Mg²⁺|White Mg(OH)₂ precipitate. Sulfate soluble.|Small Mg²⁺ strongly attracts hydroxide. Hydroxide solubility increases down Group 2.;Ca²⁺|Hydroxide sparingly soluble. Sulfate slightly soluble.|Calcium salts sit between the magnesium and barium extremes. A single white solid rarely identifies the ion.;Ba²⁺|Hydroxide relatively soluble. Dense white sulfate precipitate.|BaSO₄ is very insoluble. Sulfate solubility decreases down the group.;NH₄⁺|Warming with alkali gives a gas turning damp red litmus blue.|NH₄⁺ + OH⁻ → NH₃ + H₂O. Ammonia produces hydroxide ions in water.",
+);
+deck(
+  "2.3",
+  "Anion detective",
+  "tube",
+  4,
+  "Use fresh samples to distinguish six anions.",
+  "Compare the silver halides. Nitric acid removes carbonate without adding chloride.",
+  "Cl⁻|Acidified silver nitrate gives white solid soluble in dilute ammonia.|AgCl dissolves as [Ag(NH₃)₂]⁺ forms.;Br⁻|Acidified silver nitrate gives cream solid soluble only in concentrated ammonia of the two strengths.|AgBr is less soluble than AgCl.;I⁻|Acidified silver nitrate gives yellow solid insoluble in concentrated ammonia.|The complex formation is insufficient to dissolve AgI appreciably.;SO₄²⁻|Acidified barium chloride gives a white precipitate.|Ba²⁺ + SO₄²⁻ → BaSO₄(s). Acid removes interfering carbonate.;CO₃²⁻|Dilute acid releases a gas that clouds limewater.|Carbon dioxide produces calcium carbonate in limewater.;OH⁻|Strongly alkaline sample, no gas with acid and no acidified barium or silver precipitate.|OH⁻ neutralises H⁺ to form water. Alkalinity alone is inconclusive.",
+);
+deck(
+  "2.6",
+  "Metal ion tests",
+  "tube",
+  11,
+  "Compare aqueous hydroxide and excess ammonia observations.",
+  "Distinguish precipitation from ligand exchange. Note any changes on standing.",
+  "Cu²⁺|Pale blue hydroxide. Excess ammonia produces a deep blue solution.|Four ammonia ligands replace four water ligands to give [Cu(NH₃)₄(H₂O)₂]²⁺.;Fe²⁺|Green precipitate, insoluble in excess ammonia, browns in air.|Oxygen oxidises iron(II) hydroxide to iron(III) material.;Fe³⁺|Red-brown precipitate insoluble in excess alkali.|Fe³⁺ + 3OH⁻ → Fe(OH)₃(s), a simplified equation.;Al³⁺|White precipitate dissolves in excess NaOH but remains in excess ammonia.|Amphoteric Al(OH)₃ forms [Al(OH)₄]⁻. Aluminium is a comparison ion.",
+);
+deck(
+  "3.6",
+  "Functional group tests",
+  "tube",
+  6,
+  "Identify a single functional group from a test result.",
+  "Compare the carbonyl compounds. Treat each observation as evidence within this set.",
+  "Ethene|Bromine water loses its orange colour in an addition reaction.|The electron-rich π bond polarises bromine and enables electrophilic addition.;Ethanoic acid|Carbonate gives effervescence of carbon dioxide.|Two acid molecules donate the two protons needed per carbonate ion.;Ethanal|Silver mirror with Tollens’ reagent and orange solid with 2,4-DNPH.|The aldehyde reduces silver(I) to silver and is oxidised to a carboxylate.;Ethanol|Acidified dichromate changes orange to green, negative carbonyl test.|A primary alcohol is oxidised and Cr(VI) is reduced to Cr(III).;Propanone|Orange solid with 2,4-DNPH but no silver mirror.|The ketone contains C=O but resists mild oxidation.",
+);
+
+deck(
+  "1.3",
+  "Molecular shapes",
+  "molecule",
+  0,
+  "Predict bond angles from electron pairs.",
+  "Compare the four electron pairs around carbon, nitrogen and oxygen.",
+  "CH₄|Four bonding pairs, tetrahedral, 109.5°.|Equal repulsion places the bonds as far apart as possible.;NH₃|Three bonds and one lone pair, pyramidal, about 107°.|A lone pair repels bonding pairs more strongly than another bonding pair.;H₂O|Two bonds and two lone pairs, bent, about 104.5°.|Two lone pairs compress the angle further.;BF₃|Three bonding regions, trigonal planar, 120°.|Boron has only six outer electrons in this structure.;CO₂|Two double bonds, linear, 180°.|Each double bond counts as one region of electron density.",
+);
+deck(
+  "2.4",
+  "Period 3 oxides",
+  "tube",
+  0,
+  "Classify oxides by their reactions with water and acids.",
+  "Follow the change from ionic to covalent oxides.",
+  "Na₂O|Forms a strongly alkaline solution readily.|O²⁻ accepts a proton from water to give two hydroxide ions overall.;MgO|Produces a mildly alkaline suspension.|Only a little magnesium hydroxide dissolves.;Al₂O₃|Insoluble in water but reacts with acids and strong bases.|Amphoteric oxide, forming aluminium salts or aluminates.;SiO₂|Giant covalent acidic oxide, insoluble in water.|Strong Si–O bonds resist hydrolysis. Hot concentrated alkali forms silicate.;SO₃|Forms sulfuric acid with water.|A molecular acidic oxide. Sulfur remains in oxidation state +6.",
+);
+deck(
+  "2.5",
+  "Ligand exchange",
+  "cell",
+  0,
+  "Match complex ions to colours and geometry.",
+  "Distinguish coordination number from oxidation state.",
+  "[Cu(H₂O)₆]²⁺|Pale blue, distorted octahedral.|Six oxygen donors coordinate to copper(II).;[CuCl₄]²⁻|Yellow tetrahedral copper complex.|Four bulky chlorides replace six water molecules. Mixtures can look green.;[Co(H₂O)₆]²⁺|Pink octahedral cobalt complex.|Six neutral ligands leave the charge at +2.;[CoCl₄]²⁻|Blue tetrahedral cobalt complex.|Ligand and geometry changes alter d-orbital splitting and the wavelength absorbed.",
+);
+deck(
+  "3.1",
+  "Isomer studio",
+  "molecule",
+  0,
+  "Name four constitutional isomers of C₄H₁₀O.",
+  "Locate the longest chain containing the OH group and give it the lowest possible locant.",
+  "Butan-1-ol|CH₃CH₂CH₂CH₂OH|Primary alcohol with a straight four-carbon chain.;Butan-2-ol|CH₃CH(OH)CH₂CH₃|Position isomer with a secondary alcohol group.;2-Methylpropan-1-ol|(CH₃)₂CHCH₂OH|Branched skeleton with a terminal OH-bearing carbon.;Ethoxyethane|CH₃CH₂OCH₂CH₃|Functional group isomer. Oxygen links two ethyl groups.",
+);
+deck(
+  "3.3",
+  "Substitution or elimination",
+  "molecule",
+  0,
+  "Predict what happens to bromoethane under different conditions.",
+  "Track the carbon count and identify the attacking species.",
+  "Ethanol|Aqueous hydroxide, substitution.|OH⁻ donates an electron pair to the δ+ carbon. The C–Br pair moves to Br.;Ethene|Hot ethanolic hydroxide, elimination.|A base removes a neighbouring proton as the double bond forms and bromide leaves.;Propanenitrile|Cyanide nucleophile, substitution.|The carbon end of CN⁻ forms a new C–C bond, extending the chain.;Ethylamine|Excess ammonia, substitution followed by proton transfer.|A second ammonia molecule accepts a proton from the alkylammonium ion.",
+);
+deck(
+  "3.4",
+  "Alkene additions",
+  "molecule",
+  0,
+  "Predict the main organic product starting from propene.",
+  "Account for regioselectivity using carbocation stability.",
+  "2-Bromopropane|HBr under ionic conditions.|A secondary carbocation is stabilised by two electron-releasing alkyl groups.;1,2-Dibromopropane|Br₂ in an inert solvent.|One bromine adds to each carbon of the original double bond.;Propan-2-ol|Steam with an acid catalyst.|Hydration favours the route via the secondary carbocation.;Propane|Hydrogen with a nickel catalyst.|Hydrogenation adds one H atom to each alkene carbon.",
+);
+deck(
+  "3.7",
+  "Optical activity",
+  "molecule",
+  0,
+  "Classify samples using symmetry and optical rotation.",
+  "Look for a tetrahedral carbon with four different groups.",
+  "One enantiomer|Pure butan-2-ol sample rotates plane-polarised light clockwise.|Its mirror image rotates light equally in the opposite direction under identical conditions.;Racemate|Equal amounts of mirror-image butan-2-ol molecules, zero net rotation.|The two contributions cancel even though each molecule is chiral.;Achiral alcohol|Propan-2-ol has two identical methyl groups.|There is no asymmetric carbon and the mirror image is superimposable.",
+);
+deck(
+  "3.8",
+  "Carbonyl reduction",
+  "molecule",
+  0,
+  "Match a carbonyl compound to its NaBH₄ reduction product.",
+  "Follow hydride attack and protonation of the alkoxide.",
+  "Propanal|Produces propan-1-ol.|An aldehyde gives a primary alcohol. The terminal carbon gains hydrogen.;Propanone|Produces propan-2-ol.|A ketone gives a secondary alcohol. This carbon bears two methyl groups.;Butan-2-one|Produces racemic butan-2-ol.|Attack on either face of a planar carbonyl is equally likely in an achiral environment.",
+);
+deck(
+  "3.9",
+  "Acyl substitution",
+  "molecule",
+  0,
+  "Choose the nucleophile reacting with ethanoyl chloride.",
+  "Identify the group that replaces chloride after addition and elimination.",
+  "Water|Ethanoic acid and HCl.|Hydrolysis replaces chlorine with OH.;Ethanol|Ethyl ethanoate and HCl.|Oxygen attacks the acyl carbon to form an ester after elimination and proton transfer.;Excess ammonia|Ethanamide and ammonium chloride.|A second ammonia molecule accepts a proton.;Excess methylamine|N-methylethanamide and methylammonium chloride.|The methyl substituent remains on nitrogen.",
+);
+deck(
+  "3.10",
+  "Aromatic pathways",
+  "molecule",
+  0,
+  "Recognise electrophilic substitution on benzene.",
+  "Compare the electrophile and how aromaticity is restored.",
+  "Nitration|NO₂⁺ attacks the ring.|The nitronium ion accepts a π electron pair. Loss of H⁺ restores delocalisation.;Friedel–Crafts acylation|CH₃CO⁺ attacks the ring.|An acylium ion gives phenylethanone after substitution.;Bromination|Polarised Br₂ with a halogen carrier.|The catalyst increases polarisation so the ring can attack electrophilic bromine.",
+);
+deck(
+  "3.11",
+  "Amine basicity",
+  "molecule",
+  0,
+  "Compare nitrogen lone-pair availability in water.",
+  "Rank the three bases from weakest to strongest.",
+  "Phenylamine|Weakest base in this set.|The lone pair is partially delocalised into the ring and less available for protonation.;Ammonia|Intermediate base, no carbon substituents.|Its lone pair is localised but has no electron-releasing alkyl group.;Ethylamine|Strongest base in this set.|The positive inductive effect of ethyl increases electron density at nitrogen.",
+);
+deck(
+  "3.13",
+  "Amino acid charge",
+  "molecule",
+  0,
+  "Predict the dominant form of glycine.",
+  "Follow the two proton losses as pH rises.",
+  "Strongly acidic|⁺H₃NCH₂COOH|Net +1. Both groups are protonated.;Near neutral|⁺H₃NCH₂COO⁻|The zwitterion carries opposite charges but has net charge zero.;Strongly alkaline|H₂NCH₂COO⁻|Net −1. Hydroxide has removed a proton from the ammonium group.",
+);
+deck(
+  "3.15",
+  "Proton NMR",
+  "plot",
+  0,
+  "Identify molecules from simplified ¹H spectra.",
+  "Use integration for proton counts and splitting for neighbouring protons. Shifts in ppm are approximate.",
+  "Ethyl ethanoate|1.3 t (3H), 2.1 s (3H), 4.1 q (2H)|The triplet and quartet reveal an ethyl group. The isolated methyl is next to C=O.;Propanone|2.1 s (6H)|Symmetry makes the two methyl groups equivalent. There are no adjacent hydrogens.;Ethanal|2.2 d (3H), 9.8 q (1H)|The downfield aldehyde proton couples with three equivalent methyl protons.;1-Bromopropane|1.0 t (3H), 1.9 m (2H), 3.4 t (2H)|The CH₂ adjacent to Br is deshielded. The central CH₂ couples to both neighbours.",
+);
+if (typeof module != "undefined") module.exports = labs;
+</script>
+    <script>const icons = {
+  flask: "M9 3h6M10 3v7L4 20q0 1 2 1h12q2 0 2-1l-6-10V3M8 14h8",
+  book: "M6 3h12v18l-6-4-6 4z",
+  moon: "M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z",
+  grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  notes: "M5 3h15v18H5zM3 7h4M3 12h4M3 17h4M10 8h6M10 12h6",
+  search: "M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0",
+  sun: "M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M19 5l-1 1M6 18l-1 1M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0",
+};
+const icon = (n) =>
+  `<svg aria-hidden="true" class="ico icon-${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="${icons[n]}"/></svg>`;
+const repeat = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+const circle = (x, y, r, c) =>
+  `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const path = (d, c, w = 2, f = "none") =>
+  `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const label = (x, y, t, c = "#163943", size = 14) =>
+  `<text x="${x}" y="${y}" font-size="${size}" font-weight="600" text-anchor="middle" fill="${c}">${t}</text>`;
+const group = (x, y, s, body) =>
+  `<g transform="translate(${x} ${y}) scale(${s})">${body}</g>`;
+let uid = 0;
+function art(type, v = [], result, hero = false) {
+  let id = "g" + uid++,
+    ink = hero ? "#b1ffed" : "#204754",
+    glass = "url(#" + id + ")",
+    mint = "#13d6ae",
+    blue = "#42a6f5",
+    orange = "#ffac4d",
+    purple = "#aa78ef";
+  let bg = {
+    flask: "#cdf3e8",
+    heat: "#ffe8cc",
+    cell: "#dceaff",
+    tlc: "#eee1fd",
+    tube: "#dceffa",
+    plot: "#d7f3eb",
+    atom: "#e5e5ff",
+    molecule: "#fce0d8",
+  }[type];
+  let defs = `<defs><linearGradient id="${id}"><stop stop-color="#ffffff" stop-opacity=".6"/><stop offset=".16" stop-color="#fff" stop-opacity=".13"/><stop offset=".65" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#89dfea" stop-opacity=".46"/></linearGradient><pattern id="${id}p" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" stroke="${ink}" opacity=".13" fill="none"/></pattern></defs>`;
+  const box = (x, y, w, h, c, r = 4, stroke = "none") =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${stroke}" stroke-width="2"/>`;
+  const oval = (x, y, w, h, c) =>
+    `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="${c}"/>`;
+  function vessel(x, y, s, c, round = false) {
+    let d = round
+      ? "M-14 0V46A49 49 0 1 0 14 46V0Z"
+      : "M-16 0V45L-61 126Q-67 139-51 139H51Q67 139 61 126L16 45V0Z";
+    return group(
+      x,
+      y,
+      s,
+      `<clipPath id="${id}v${x}">${path(d, "none", 0, "white")}</clipPath><g clip-path="url(#${id}v${x})">${path("M-70 80Q-34 67 0 80T70 80V150H-70Z", "none", 0, c)}${path("M-70 83Q-34 96 0 82T70 82V150H-70Z", "none", 0, "#032e5733")}${repeat(12, (i) => circle(((i * 17) % 61) - 30, 94 + ((i * 13) % 38), 1 + (i % 4), "#ffffff99"))}</g>` +
+        path(d, ink, 2.1, glass) +
+        box(-21, -5, 42, 9, glass, 4, ink) +
+        path(
+          round ? "M-8 9V48M-25 61Q-39 74-39 89" : "M-9 9V45M-16 58L-46 115",
+          "#ffffffb8",
+          4,
+        ) +
+        repeat(5, (i) =>
+          path("M11 " + (112 - i * 10) + "h" + (i % 2 ? 8 : 15), ink, 1.6),
+        ),
+    );
+  }
+  function tube(x, y, c) {
+    return group(
+      x,
+      y,
+      1,
+      box(-12, 0, 24, 100, glass, 12, ink) +
+        box(-9, 38, 18, 59, c, 9) +
+        box(-9, 38, 18, 24, c, 0) +
+        box(-16, -2, 32, 7, glass, 3, ink) +
+        path("M-6 10v70", "#ffffffaa", 3),
+    );
+  }
+  const molecule = `${path("M-50 25L0 0L43 -34M0 0L30 37", ink, 6)}${[
+    [-50, 25, 13, orange],
+    [43, -34, 14, blue],
+    [30, 37, 10, "#fff"],
+    [0, 0, 20, mint],
+  ]
+    .map(
+      ([x, y, r, c]) =>
+        circle(x, y, r, ink) +
+        circle(x, y, r - 2, c) +
+        circle(x - r * 0.32, y - r * 0.36, r * 0.25, "#ffffffad"),
+    )
+    .join("")}`;
+  let drawing = "";
+  if (hero) {
+    drawing =
+      box(0, 0, 540, 280, "url(#" + id + "p)") +
+      oval(283, 240, 224, 13, "#04252e77") +
+      path(
+        "M46 110l28-16 28 16v32l-28 16-28-16zM102 110l28-16V62l-28-16M433 40l24 15v28l-24 14-24-14V55zM457 55l29-16",
+        "#8dedd557",
+      ) +
+      group(133, 79, 0.84, molecule) +
+      vessel(352, 61, 1.28, blue, true) +
+      vessel(227, 23, 1.55, mint) +
+      tube(426, 133, purple) +
+      tube(462, 133, orange) +
+      box(400, 182, 89, 9, "#7bc7ba", 3, ink) +
+      box(400, 233, 89, 6, "#90d9c9") +
+      path("M406 192v40M483 192v40", ink, 3) +
+      repeat(10, (i) =>
+        circle(63 + i * 47, 20 + ((i * 67) % 194), (i % 3) + 1, "#bcffecaa"),
+      ) +
+      label(104, 204, "H₂O", "#91decb", 18) +
+      label(334, 43, "OH⁻", "#91decb", 16);
+  } else {
+    let color =
+      result === undefined
+        ? mint
+        : result < 3
+          ? "#fa7060"
+          : result < 6
+            ? orange
+            : result < 8
+              ? mint
+              : result < 11
+                ? blue
+                : purple;
+    let a = v[0] ?? 0,
+      b = v[1] ?? 1;
+    drawing = oval(140, 141, 86, 6, "#1e3b5520");
+    if (type === "flask")
+      drawing +=
+        vessel(137, 24, 0.82, color) +
+        path("M195 29h28M209 15v28", ink) +
+        circle(75, 61, 6, blue) +
+        circle(91, 40, 3, ink);
+    if (type === "heat")
+      drawing +=
+        box(95, 52, 90, 86, glass, 8, ink) +
+        box(100, 85, 80, 49, orange) +
+        box(87, 47, 106, 10, "#546077", 4, ink) +
+        box(129, 10, 14, 105, "#fff", 7, ink) +
+        box(133, 24 + 15 * Math.cos(a), 6, 85 - 15 * Math.cos(a), "#f36245") +
+        circle(136, 113, 7, "#f36245") +
+        repeat(5, (i) => path("M161 " + (75 + i * 11) + "h16", ink)) +
+        path("M202 105q-9-10 0-20t0-20M215 85q-9-10 0-20", ink);
+    if (type === "tube")
+      drawing +=
+        tube(98, 31, [blue, "#94bb6b", "#c87345", "#fff"][a % 4]) +
+        tube(140, 31, orange) +
+        tube(182, 31, purple) +
+        box(71, 73, 138, 9, "#84b0bf", 3, ink) +
+        box(71, 134, 138, 6, ink);
+    if (type === "cell")
+      drawing +=
+        path("M88 70V32H192V70", ink, 3) +
+        box(115, 15, 50, 32, "white", 6, ink) +
+        label(140, 36, "V") +
+        [69, 159]
+          .map(
+            (x, i) =>
+              box(x, 74, 54, 64, glass, 6, ink) +
+              box(x + 3, 92, 48, 43, i ? blue : "#9eddd7") +
+              box(x + 14, 54, 12, 64, i ? "#ed9755" : "#8a9db0", 2, ink) +
+              label(x + 28, 131, metals[v[i] ?? (i ? 3 : 1)], ink, 12),
+          )
+          .join("") +
+        path("M110 99V70Q140 46 170 70V99", ink, 10) +
+        path("M110 99V70Q140 46 170 70V99", "#fff", 6);
+    if (type === "tlc") {
+      let front = a || 80;
+      drawing +=
+        box(87, 12, 106, 128, "#fffafa", 5, ink) +
+        path("M96 121h88M96 " + (121 - front) + "h88", ink, 1.5) +
+        [0.16, 0.42, 0.71]
+          .map((f, i) =>
+            oval(
+              121,
+              121 - front * (v[1] ? [0.38, 0.68, 0.89][i] : f),
+              7,
+              4,
+              [orange, purple, blue][i],
+            ),
+          )
+          .join("") +
+        oval(158, 121 - front * (v[1] ? 0.68 : 0.42), 7, 4, purple) +
+        label(121, 135, "Mix", ink, 10) +
+        label(158, 135, "Ref", ink, 10);
+    }
+    if (type === "atom")
+      drawing +=
+        repeat(
+          3,
+          (i) =>
+            `<ellipse cx="140" cy="76" rx="69" ry="26" stroke="${ink}" stroke-width="2" fill="none" transform="rotate(${i * 60} 140 76)"/>`,
+        ) +
+        circle(140, 76, 14, purple) +
+        circle(71, 76, 6, blue) +
+        circle(175, 17, 6, orange) +
+        circle(175, 135, 6, mint);
+    if (type === "molecule") drawing += group(140, 74, 1.26, molecule);
+    if (type === "plot")
+      drawing +=
+        path("M73 22V126H212", ink, 3) +
+        path("M82 37Q103 92 140 99T204 112", ink, 3) +
+        circle(82, 37, 6, orange) +
+        circle(140, 99, 6, purple) +
+        circle(204, 112, 6, mint);
+  }
+  return `<svg aria-hidden="true" class="art" style="background:${hero ? "transparent" : bg}" viewBox="0 0 ${hero ? "540 280" : "280 155"}">${defs}${drawing}</svg>`;
+}
+// Quantitative or case-specific illustrations in the workspace.
+function scene(l, v, r) {
+  const i = v[0],
+    teal = "#006d64",
+    ink = "#1b4148";
+  let body = "";
+  if (l.id === 41) {
+    const peaks = [
+      [
+        [1.3, 3, 3],
+        [2.1, 1, 3],
+        [4.1, 4, 2],
+      ],
+      [[2.1, 1, 6]],
+      [
+        [2.2, 2, 3],
+        [9.8, 4, 1],
+      ],
+      [
+        [1, 3, 3],
+        [1.9, 6, 2],
+        [3.4, 3, 2],
+      ],
+    ][i];
+    const x = (p) => 475 - p * 41;
+    body =
+      path("M23 155H479", ink) +
+      repeat(11, (j) => label(x(j), 174, j, ink, 13)) +
+      label(250, 194, "δ / ppm", ink, 13);
+    for (const [p, n, h] of peaks) {
+      const heights = {
+        1: [1],
+        2: [1, 1],
+        3: [0.5, 1, 0.5],
+        4: [0.33, 1, 1, 0.33],
+        6: [0.15, 0.5, 1, 1, 0.5, 0.15],
+      }[n];
+      body +=
+        label(x(p), 29, h + "H", ink, 14) +
+        heights
+          .map((a, j) =>
+            path(
+              "M" + (x(p) + 4 * (j - (n - 1) / 2)) + " 155v-" + a * 105,
+              teal,
+              2,
+            ),
+          )
+          .join("");
+    }
+  } else if (l.id === 29) {
+    let [centre, outer, points] = [
+      [
+        "C",
+        "H",
+        [
+          [0, -68],
+          [-82, 41],
+          [77, 46],
+          [13, 71],
+        ],
+      ],
+      [
+        "N",
+        "H",
+        [
+          [-78, 45],
+          [78, 45],
+          [0, 71],
+        ],
+      ],
+      [
+        "O",
+        "H",
+        [
+          [-69, 54],
+          [69, 54],
+        ],
+      ],
+      [
+        "B",
+        "F",
+        [
+          [0, -68],
+          [-59, 34],
+          [59, 34],
+        ],
+      ],
+      [
+        "C",
+        "O",
+        [
+          [-94, 0],
+          [94, 0],
+        ],
+      ],
+    ][i];
+    body = group(
+      250,
+      93,
+      1,
+      points
+        .map(
+          ([x, y], j) =>
+            path("M0 0L" + x + " " + y, ink, 4) +
+            (i === 4 ? path("M0 9L" + x + " 9", ink, 3) : "") +
+            circle(x, y, 17, "#fff") +
+            label(x, y + 5, outer, ink, 16),
+        )
+        .join("") +
+        circle(0, 0, 23, teal) +
+        label(0, 6, centre, "white", 18) +
+        repeat([0, 1, 2, 0, 0][i], (j) =>
+          group(
+            i === 1 ? 0 : j ? 31 : -31,
+            -34,
+            1,
+            circle(-5, 0, 4, ink) + circle(5, 0, 4, ink),
+          ),
+        ),
+    );
+  } else if (l.id === 27 || l.id === 31) {
+    let colors =
+      l.id === 27
+        ? [
+            ["#9fd3fa", "#183fbd"],
+            ["#80a47e", "#80a47e"],
+            ["#ae5124", "#ae5124"],
+            ["white", "white"],
+          ][i]
+        : [["#90cdff"], ["#edd157"], ["#f49ab4"], ["#3471db"]][i];
+    body = colors
+      .map((c, j) =>
+        group(
+          colors.length === 1 ? 250 : 150 + j * 200,
+          18,
+          1,
+          path("M-30 0V104A30 30 0 0 0 30 104V0Z", ink, 3, "#ffffff55") +
+            path(
+              "M-26 46V104A26 26 0 0 0 26 104V46Z",
+              "none",
+              0,
+              l.id === 31 || (!i && j) ? c : "#cfe2ed",
+            ) +
+            (l.id === 27 && (i || !j)
+              ? path("M-26 95V104A26 26 0 0 0 26 104V95Z", "none", 0, c)
+              : "") +
+            label(
+              0,
+              163,
+              l.id === 31
+                ? l.cases[i][0]
+                : j
+                  ? "Excess NH₃"
+                  : "A few drops of NaOH",
+            ),
+        ),
+      )
+      .join("");
+  } else if (l.id === 13) {
+    body =
+      [i, 100 - i]
+        .map(
+          (p, j) =>
+            path("M" + (160 + j * 180) + " 159v-" + p * 1.25, teal, 6) +
+            label(160 + j * 180, 182, 35 + 2 * j) +
+            label(160 + j * 180, 145 - p * 1.25, p + "%"),
+        )
+        .join("") +
+      path("M65 160H435", ink) +
+      label(250, 191, "m/z");
+  } else if (l.id === 2 || l.id === 7) {
+    let fraction = l.id === 2 ? i / 20 : (i - 280) / 80;
+    body =
+      path("M190 32V156", "#fff", 27) +
+      path("M190 155V" + (150 - 116 * fraction), "#ce4c32", 12) +
+      circle(190, 155, 17, "#ce4c32") +
+      repeat(9, (j) => path("M207 " + (34 + j * 14.5) + "h14", ink)) +
+      label(300, 105, (l.id === 2 ? "ΔT = " : "T = ") + i + " K", ink, 21);
+  } else if ([1, 3, 4, 21].includes(l.id))
+    return art(l.art, v, l.unit === "pH" ? r : undefined);
+  else return "";
+  return `<svg aria-hidden="true" class="art" viewBox="0 0 500 204" style="background:#dfefef">${body}</svg>`;
+}
+</script>
+    <script>const $ = (id) => document.getElementById(id),
+  main = $("main"),
+  subjects = ["All labs", "Physical", "Inorganic", "Organic"],
+  pages = ["Library", "Practicals", "Saved", "Notebook"],
+  routes = ["home", "practicals", "saved", "notebook"];
+const fmt = (n) => (typeof n === "number" ? String(+n.toPrecision(6)) : n);
+const esc = (s) =>
+  String(s)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const number = (n) => String(n).padStart(2, "0");
+const key = "ayman-chem-v1";
+let state = {
+    stars: [],
+    done: [],
+    notes: {},
+    rows: {},
+    values: {},
+    dark: false,
+  },
+  filter = 0,
+  query = "",
+  page = 0,
+  lab,
+  v,
+  axis,
+  question,
+  run;
+try {
+  Object.assign(state, JSON.parse(localStorage.getItem(key) || "{}"));
+} catch {}
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+  } catch {
+    $("warning").textContent =
+      "Browser storage unavailable. Export readings before leaving.";
+  }
+}
+function toggle(arr, id) {
+  if (arr.includes(id)) arr.splice(arr.indexOf(id), 1);
+  else arr.push(id);
+  save();
+}
+function theme() {
+  document.documentElement.classList.toggle("dark", state.dark);
+  $("theme").innerHTML = icon(state.dark ? "sun" : "moon");
+}
+$("logo").innerHTML = icon("flask");
+$("theme").onclick = () => {
+  state.dark = !state.dark;
+  theme();
+  save();
+};
+theme();
+function star(l) {
+  let on = state.stars.includes(l.id);
+  return `<button class="bookmark ${on ? "on" : ""}" aria-label="Save ${l.title}" aria-pressed="${on}" onclick="bookmark(${l.id},this)">${icon("book")}</button>`;
+}
+function bookmark(id, btn) {
+  toggle(state.stars, id);
+  if (page === 2 && !lab) list();
+  else btn.outerHTML = star(labs[id - 1]);
+}
+function route() {
+  stop();
+  let hash = location.hash.slice(1);
+  lab = labs.find((l) => "lab-" + l.id === hash);
+  let p = routes.indexOf(hash || "home");
+  if (p >= 0 && page !== p) {
+    page = p;
+    filter = 0;
+    query = "";
+  }
+  $("nav").innerHTML = pages
+    .map(
+      (t, i) =>
+        `<a href="#${routes[i]}" class="${page === i ? "active" : ""}">${icon(["grid", "flask", "book", "notes"][i])}${t}</a>`,
+    )
+    .join("");
+  main.innerHTML = '<div role="status" id="warning"></div>';
+  if (lab) openLab();
+  else if (page === 3) notebook();
+  else library();
+  window.scrollTo(0, 0);
+}
+function library() {
+  document.title = "Ayman’s ChemLab · AQA 7405";
+  main.innerHTML += `${page === 0 ? `<div class="hero">${art("", [], null, true)}<div class="kicker">AQA A-level Chemistry &nbsp; / &nbsp; 7405</div><h1>Your chemistry <span>lab.</span></h1><p>Run experiments, explore reactions and turn your readings into graphs. All in your browser.</p><div class="stats"><span><b>${labs.length}</b> activities</span><span><b>12</b> practicals</span><span><b>34</b> topics</span></div></div>` : ""}
+<div class="row title"><h2>${["Explore labs", "Required practicals", "Saved labs"][page]}</h2>${page === 0 && labs[state.last - 1] ? `<a class="btn" href="#lab-${state.last}">Resume ${labs[state.last - 1].title} →</a>` : ""}<div class="progress">${state.done.length} / ${labs.length} complete<progress aria-label="Labs completed" value="${state.done.length}" max="${labs.length}"></progress></div><div class="search">${icon("search")}<input type="search" aria-label="Search labs" id="search" placeholder="Search labs, topics or RP number" value="${esc(query)}"></div></div>
+${page === 1 ? "<p>Activities are grouped by practical number. Try both parts where a number appears twice or more.</p>" : ""}
+<div class="filters" id="filters"></div><div class="grid" id="cards"></div><p id="empty"></p>`;
+  $("search").oninput = (e) => {
+    query = e.target.value;
+    list();
+  };
+  list();
+}
+const topicNames = [
+  [],
+  "Atomic structure|Amount of substance|Bonding|Energetics|Kinetics|Chemical equilibria and Kc|Oxidation, reduction and redox|Thermodynamics|Rate equations|Equilibrium constant Kp|Electrode potentials and cells|Acids and bases".split(
+    "|",
+  ),
+  "Periodicity|Group 2 alkaline earth metals|Group 7 halogens|Period 3 elements and oxides|Transition metals|Reactions of ions in aqueous solution".split(
+    "|",
+  ),
+  "Introduction to organic chemistry|Alkanes|Halogenoalkanes|Alkenes|Alcohols|Organic analysis|Optical isomerism|Aldehydes and ketones|Carboxylic acids and derivatives|Aromatic chemistry|Amines|Polymers|Amino acids, proteins and DNA|Organic synthesis|Nuclear magnetic resonance spectroscopy|Chromatography".split(
+    "|",
+  ),
+];
+const topic = (l) => topicNames[l.spec[2]][Number(l.spec.slice(4)) - 1];
+function list() {
+  $("filters").innerHTML = [...subjects, "Unfinished", "Completed"]
+    .map(
+      (t, i) =>
+        `<button onclick="filter=${i};list()" aria-pressed="${i === filter}" class="${i === filter ? "on" : ""}">${t}</button>`,
+    )
+    .join("");
+  let q = query
+    .trim()
+    .toLowerCase()
+    .replace(/^rp\s*0*/, "rp");
+  let items = labs.filter((l) => {
+    let done = state.done.includes(l.id);
+    if ((page === 1 && !l.rp) || (page === 2 && !state.stars.includes(l.id)))
+      return false;
+    if (
+      filter &&
+      !(filter === 4 ? !done : filter === 5 ? done : +l.spec[2] === filter)
+    )
+      return false;
+    if (/^3\.\d\.\d+$/.test(q)) return q === l.spec;
+    if (/^rp\d+$/.test(q)) return "rp" + l.rp === q;
+    if (/^\d+$/.test(q)) return +q === l.id;
+    return [
+      l.title,
+      l.spec,
+      topic(l),
+      l.fields.map((f) => f.name + " " + (f.list || "")).join(" "),
+      l.aim,
+      l.rule,
+      l.task,
+      l.cases?.flat().join(" "),
+      subjects[l.spec[2]],
+      l.rp ? "rp" + l.rp : "",
+    ]
+      .join(" ")
+      .toLowerCase()
+      .includes(q);
+  });
+  if (page === 1) items.sort((a, b) => a.rp - b.rp);
+  $("cards").innerHTML = items
+    .map(
+      (l) =>
+        `<article class="tile">${star(l)}<a href="#lab-${l.id}"><span class="badge">${l.rp ? "RP " + number(l.rp) : l.spec}${state.done.includes(l.id) ? " ✓" : ""}</span>${art(l.art)}<div class="copy"><div class="tag c${l.spec[2]}">${subjects[l.spec[2]]} · ${l.cases ? "Case study" : "Model"}</div><h3>${l.title}</h3><p>${l.aim}</p></div></a></article>`,
+    )
+    .join("");
+  $("empty").innerHTML = items.length
+    ? ""
+    : page === 2 && !state.stars.length
+      ? 'Use the bookmark on any lab to save it here. <a href="#home">Browse labs →</a>'
+      : "No matching activities. Try a different topic or filter.";
+}
+const show = (f, x) => (f.list ? f.list[x] : fmt(x));
+const options = (arr, k) =>
+  arr
+    .map(
+      (t, i) =>
+        `<option value="${i}" ${i === k ? "selected" : ""}>${t}</option>`,
+    )
+    .join("");
+function openLab() {
+  let l = lab;
+  document.title = l.title + " · Ayman’s ChemLab";
+  v = state.values[l.id]?.slice() || l.fields.map((f) => f.start);
+  axis = l.axis;
+  state.last = l.id;
+  save();
+  main.innerHTML += `<div class="row"><a href="#${routes[page]}" class="back">← ${pages[page]}</a><a href="https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405/specification/subject-content/${subjects[l.spec[2]].toLowerCase()}-chemistry" target="_blank" rel="noopener">AQA ${l.spec} ↗</a></div>
+<div class="kicker" style="margin-top:22px">${subjects[l.spec[2]]} · ${topic(l)} ${l.rp ? " · Required practical " + l.rp : ""}</div>
+<h1>${l.title}</h1><p>${l.aim}</p>
+<div class="lab"><div><section>${star(l)}<h3>${l.cases ? "Observation" : "Live reading"}</h3><div id="scene"></div><output id="value"></output><div id="detail"></div>
+${
+  l.cases
+    ? ""
+    : `<label>Horizontal axis<select id="axis">${options(
+        l.fields.map((f) => f.name),
+        axis,
+      )}</select></label><div id="plot"></div><small>Select a point on the graph to change the reading.</small>`
+}
+</section><section><h3>Investigation</h3><p>${l.task}</p>${l.cases ? "" : `<blockquote>${l.rule}</blockquote><details><summary>${l.why}</summary><p>${l.answer}</p></details>`}</section>
+<section id="records"></section></div><div><section><div class="row"><h3>Controls</h3><button onclick="reset()">Reset</button></div>
+${l.fields.map((f, i) => `<label for="c${i}">${f.list ? `${f.name}<select id="c${i}" onchange="change(${i},this.value)">${options(f.list, v[i])}</select>` : `<span class="row">${f.name}<input aria-label="${f.name}" id="n${i}" type="number" min="${f.min}" max="${f.max}" step="${f.step}" onchange="change(${i},this.value)"></span><input aria-label="${f.name} slider" id="c${i}" type="range" min="${f.min}" max="${f.max}" step="${f.step}" oninput="change(${i},this.value)">`}</label>`).join("")}
+<div class="filters"><button class="go" onclick="record()">+ Record reading</button>${l.cases ? "" : '<button id="run" onclick="sweep()">▶ Sweep</button>'}</div><small id="status" role="status"></small></section>
+<section><h3>Test yourself</h3><small>${l.cases || l.id === 22 ? "Choose the best match." : "Numerical answers allow 1% tolerance."}</small><div id="quiz"></div></section>
+<section><h3>Lab notes</h3><textarea aria-label="Lab notes" rows="5" placeholder="Predictions, observations and conclusions…" id="notes">${esc(state.notes[l.id] || "")}</textarea><small>Saved on this device when storage is available.</small></section>
+<section><div class="row"><button id="done"></button><a href="#lab-${(l.id % labs.length) + 1}">Next lab →</a></div></section></div></div>`;
+  if ($("axis"))
+    $("axis").onchange = (e) => {
+      stop();
+      axis = +e.target.value;
+      draw();
+    };
+  $("notes").oninput = (e) => {
+    state.notes[l.id] = e.target.value;
+    save();
+  };
+  let done = () => {
+    $("done").textContent = state.done.includes(l.id)
+      ? "✓ Completed · Undo"
+      : "Mark complete";
+  };
+  $("done").onclick = () => {
+    toggle(state.done, l.id);
+    done();
+  };
+  done();
+  draw();
+  records();
+  quiz();
+}
+function snap(f, x) {
+  return +Math.min(
+    f.max,
+    Math.max(f.min, f.min + Math.round((x - f.min) / f.step) * f.step),
+  ).toFixed(6);
+}
+function change(i, x, auto = false) {
+  if (!auto) stop();
+  if (x !== "" && Number.isFinite(+x)) v[i] = snap(lab.fields[i], +x);
+  state.values[lab.id] = v.slice();
+  save();
+  draw();
+}
+function reset() {
+  stop();
+  v = lab.fields.map((f) => f.start);
+  axis = lab.axis;
+  if ($("axis")) $("axis").value = axis;
+  change(0, v[0]);
+}
+function stop() {
+  clearInterval(run);
+  run = null;
+  if ($("run")) $("run").textContent = "▶ Sweep";
+}
+function sweep() {
+  if (run) return stop();
+  let f = lab.fields[axis],
+    x = f.min;
+  $("run").textContent = "■ Stop";
+  change(axis, x, true);
+  run = setInterval(
+    () => {
+      x = Math.min(f.max, x + Math.max(f.step, (f.max - f.min) / 100));
+      change(axis, x, true);
+      if (x >= f.max) stop();
+    },
+    f.list ? 850 : 70,
+  );
+}
+function draw() {
+  let l = lab,
+    r = l.calc(...v);
+  l.fields.forEach((f, i) => {
+    $("c" + i).value = v[i];
+    if (!f.list) $("n" + i).value = v[i];
+  });
+  $("value").textContent = fmt(r) + " " + l.unit;
+  $("status").textContent = "";
+  $("scene").innerHTML = scene(l, v, r);
+  $("detail").innerHTML = l.cases
+    ? `<blockquote>${l.cases[v[0]][2]}</blockquote>`
+    : l.id === 1
+      ? `<p>Equivalence volume · ${fmt((25 * v[1]) / v[2])} cm³</p>`
+      : l.id === 4
+        ? `<p>Rᶠ = ${fmt(r / v[0])}</p>`
+        : "";
+  if (!l.cases) plot(r);
+}
+function plot(result) {
+  const f = lab.fields[axis],
+    steps = Math.round((f.max - f.min) / f.step),
+    n = Math.min(240, steps);
+  let xs = Array.from({ length: n + 1 }, (_, i) =>
+    snap(f, f.min + ((f.max - f.min) * i) / n),
+  );
+  xs.push(v[axis]);
+  if (lab.id === 1 && axis === 0) {
+    let eq = (25 * v[1]) / v[2];
+    for (let i = -10; i <= 10; i++) xs.push(snap(f, eq + 0.05 * i));
+  }
+  xs = [...new Set(xs)].sort((a, b) => a - b);
+  let ys = xs.map((x) => lab.calc(...v.map((z, i) => (i === axis ? x : z))));
+  let low = Math.min(...ys),
+    high = Math.max(...ys);
+  if (low === high) {
+    low--;
+    high++;
+  }
+  const X = (x) => 74 + (436 * (x - f.min)) / (f.max - f.min),
+    Y = (y) => 211 - (184 * (y - low)) / (high - low);
+  let content = repeat(
+    5,
+    (i) =>
+      path("M74 " + (27 + i * 46) + "H510", "var(--line)", 1) +
+      label(
+        34,
+        32 + i * 46,
+        +(high - ((high - low) * i) / 4).toPrecision(3),
+        "currentColor",
+        12,
+      ),
+  );
+  let ticks = f.list && steps <= 8 ? steps : Math.min(4, steps);
+  content += repeat(ticks + 1, (i) => {
+    let x = snap(f, f.min + ((f.max - f.min) * i) / ticks),
+      t = show(f, x);
+    return label(
+      X(x),
+      232,
+      String(t).length > 7 ? x + 1 : t,
+      "currentColor",
+      12,
+    );
+  });
+  if (!f.list)
+    content += path(
+      xs.map((x, i) => (i ? "L" : "M") + X(x) + " " + Y(ys[i])).join(" "),
+      "var(--curve)",
+      3,
+    );
+  if (f.list)
+    content += xs
+      .map((x, i) => circle(X(x), Y(ys[i]), 4, "var(--curve)"))
+      .join("");
+  content +=
+    path("M" + X(v[axis]) + " 211V" + Y(result), "#e38326", 1.5) +
+    circle(X(v[axis]), Y(result), 7, "#ec902e") +
+    label(290, 257, f.name, "currentColor") +
+    label(290, 14, lab.unit, "currentColor", 13);
+  $("plot").innerHTML =
+    `<svg viewBox="0 0 548 268" aria-label="${lab.unit} against ${f.name}" role="img">${content}</svg>`;
+  $("plot").onclick = (e) => {
+    let b = $("plot").getBoundingClientRect();
+    change(
+      axis,
+      f.min +
+        ((f.max - f.min) * (((e.clientX - b.left) * 548) / b.width - 74)) / 436,
+    );
+  };
+}
+function quiz() {
+  const l = lab,
+    random = (n) => Math.floor(Math.random() * n);
+  let values = l.fields.map((f) =>
+    snap(f, f.min + random(1 + Math.round((f.max - f.min) / f.step)) * f.step),
+  );
+  let answer = l.calc(...values);
+  let prompt = values
+    .map((x, i) => l.fields[i].name + " = " + show(l.fields[i], x))
+    .join("<br>");
+  let explanation = l.rule,
+    choices;
+  if (l.cases) {
+    answer = values[0];
+    prompt = l.cases[answer][1];
+    explanation = l.cases[answer][2];
+    choices = l.fields[0].list;
+  } else if (l.id === 1) {
+    answer = (25 * values[1]) / values[2];
+    prompt =
+      "Find the equivalence volume in cm³ for a 25 cm³ sample.<br>" +
+      prompt.split("<br>").slice(1).join("<br>");
+  } else if (l.id === 22) {
+    prompt =
+      "Which element has a first ionisation energy of " +
+      answer +
+      " kJ mol⁻¹ in this model?";
+    choices = l.fields[0].list;
+    answer = values[0];
+  }
+  question = { answer, explanation, choices };
+  $("quiz").innerHTML =
+    `<p>${prompt}</p><form id="attempt"><label>${choices ? "Identify the case" : l.id === 1 ? "Volume / cm³" : "Predict · " + l.unit}${choices ? `<select id="guess" required><option value="">Choose…</option>${options(choices, -1)}</select>` : ' <input id="guess" required type="number" step="any">'}</label><div class="row"><button class="go">Check</button><button type="button" onclick="quiz()">New question</button></div></form><div role="status" id="feedback"></div>`;
+  $("attempt").onsubmit = (e) => {
+    e.preventDefault();
+    let { choices, answer, explanation } = question;
+    let correct =
+      Math.abs(+$("guess").value - answer) <=
+      (choices ? 0 : Math.max(1e-9, 0.010001 * Math.abs(answer)));
+    $("feedback").innerHTML =
+      `<b>${correct ? "Correct!" : "Answer · " + (choices ? choices[answer] : fmt(answer))}</b><p>${explanation}</p>`;
+  };
+}
+const headings = (l) => [
+  ...l.fields.map((f) => f.name),
+  l.unit || "Observation",
+];
+const cells = (l, row) => [
+  ...row.map((x, i) => show(l.fields[i], x)),
+  fmt(l.calc(...row)),
+];
+function table(l) {
+  let rows = state.rows[l.id] || [];
+  return `<div class="row"><h3>${lab ? "Readings" : '<a href="#lab-' + l.id + '">' + l.title + " →</a>"}</h3>${rows.length ? `<button onclick="csv(${l.id})">Export CSV</button>` : ""}</div>
+${
+  rows.length
+    ? `<div class="scroll"><table><thead><tr>${headings(l)
+        .map((x) => "<th>" + x + "</th>")
+        .join("")}<th></th></tr></thead><tbody>${rows
+        .map(
+          (r, i) =>
+            `<tr>${cells(l, r)
+              .map((x) => "<td>" + x + "</td>")
+              .join(
+                "",
+              )}<td><button aria-label="Remove reading ${i + 1}" onclick="removeRow(${l.id},${i})">×</button></td></tr>`,
+        )
+        .join("")}</tbody></table></div>`
+    : lab
+      ? "Record your first reading using the controls."
+      : ""
+}`;
+}
+function record() {
+  (state.rows[lab.id] ??= []).push(v.slice());
+  save();
+  records();
+  $("status").textContent =
+    "Reading " + state.rows[lab.id].length + " saved to Notebook.";
+}
+function records() {
+  $("records").innerHTML =
+    table(lab) + analysisPanel(lab, state.rows[lab.id] || []);
+}
+function removeRow(id, i) {
+  state.rows[id].splice(i, 1);
+  save();
+  if (lab) {
+    records();
+    $("status").textContent = "Reading removed.";
+  } else notebook();
+}
+function csv(id) {
+  let l = labs[id - 1],
+    data = [headings(l), ...state.rows[id].map((r) => cells(l, r))]
+      .map((row) =>
+        row.map((x) => '"' + String(x).replaceAll('"', '""') + '"').join(","),
+      )
+      .join("\r\n");
+  let a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob(["\ufeff" + data], { type: "text/csv;charset=utf-8" }),
+  );
+  a.download = "ChemLab-" + id + ".csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+function notebook() {
+  const entries = labs.filter(
+    (l) => state.notes[l.id] || state.rows[l.id]?.length,
+  );
+  main.innerHTML = `<div id="warning"></div><h1>Lab notebook</h1><p>Readings and notes on this device</p>${entries.map((l) => `<section>${table(l)}<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(state.notes[l.id] || "")}</p></section>`).join("") || '<section>Open a lab and record a reading or write a note to start your notebook. <a href="#home">Browse labs →</a></section>'}`;
+}
+window.onhashchange = route;
+route();
+function analysisPanel(l, rows) {
+  const transforms = {
+    7: [
+      "ln(1/t) against 1/T",
+      (x) => 1 / x,
+      (y) => -Math.log(y),
+      (m) => "Eₐ = " + fmt((-m * R) / 1000) + " kJ mol⁻¹",
+    ],
+    8: [
+      "ln(rate) against ln[A]",
+      Math.log,
+      Math.log,
+      (m) => "Order = " + fmt(m),
+    ],
+    9: [
+      "ln[A] against time",
+      (x) => x,
+      Math.log,
+      (m) =>
+        "k = " + fmt(-m) + " s⁻¹ · Half-life = " + fmt(-Math.LN2 / m) + " s",
+    ],
+    4: [
+      "Spot distance against front distance",
+      (x) => x,
+      (y) => y,
+      (m) => "Rᶠ = " + fmt(m),
+    ],
+    19: [
+      "ΔG against T",
+      (x) => x,
+      (y) => y,
+      (m) => "ΔS = " + fmt(-1000 * m) + " J K⁻¹ mol⁻¹",
+    ],
+  };
+  if (!transforms[l.id]) return "";
+  let [title, X, Y, interpret] = transforms[l.id];
+  let html = `<h3 style="margin-top:18px">Practical analysis</h3><p>${title}</p>`;
+  const groups = new Map();
+  for (let row of rows) {
+    const key = JSON.stringify(row.slice(1));
+    if (!groups.has(key)) groups.set(key, new Map());
+    groups.get(key).set(X(row[0]), Y(l.calc(...row)));
+  }
+  let fits = "";
+  for (let [key, points] of groups) {
+    if (points.size < 2) continue;
+    let xy = [...points],
+      xs = [...points.keys()],
+      ys = [...points.values()];
+    let mean = (a) => a.reduce((a, b) => a + b, 0) / a.length;
+    let u = mean(xs),
+      w = mean(ys),
+      m =
+        mean(xy.map(([x, y]) => (x - u) * (y - w))) /
+        mean(xs.map((x) => (x - u) ** 2));
+    let a = Math.min(...xs),
+      b = Math.max(...xs),
+      c = Math.min(...ys),
+      d = Math.max(...ys);
+    let px = (x) => 50 + ((x - a) * 420) / (b - a),
+      py = (y) => (d === c ? 84 : 145 - (120 * (y - c)) / (d - c));
+    fits += `<blockquote>${JSON.parse(key)
+      .map((x, i) => l.fields[i + 1].name + " = " + show(l.fields[i + 1], x))
+      .join(
+        " · ",
+      )}<svg viewBox="0 0 520 186">${path("M50 15V145H470", "currentColor", 1)}${path("M50 " + py(w + m * (a - u)) + "L470 " + py(w + m * (b - u)), "var(--curve)", 3)}${xy.map(([x, y]) => circle(px(x), py(y), 5, "#dc8125")).join("")}${label(50, 169, fmt(a), "currentColor", 12)}${label(470, 169, fmt(b), "currentColor", 12)}${label(23, 24, +d.toPrecision(3), "currentColor", 11)}${label(23, 138, +c.toPrecision(3), "currentColor", 11)}</svg>Gradient ${fmt(m)} · ${points.size} points<br><b>${interpret(m)}</b></blockquote>`;
+  }
+  return (
+    html +
+    (fits ||
+      `Record at least two distinct values of ${l.fields[0].name} with other settings fixed to fit a straight line.`)
+  );
+}
+</script>
+  </body>
+</html>
