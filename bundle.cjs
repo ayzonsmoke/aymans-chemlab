@@ -6,11 +6,11 @@ const html = read("index.html")
   .replace('src="chemlab-640.webp"', () =>
     'src="data:image/webp;base64,' + fs.readFileSync("chemlab-1280.webp").toString("base64") + '"')
   .replace(
-    /<link rel="stylesheet" href="style.css"\s*\/?>/,
+    /<link rel="stylesheet" href="style\.css(?:\?v=\w+)?"\s*\/?>/,
     () => "<style>" + read("style.css") + "</style>",
   )
   .replace(
-    /<script src="([a-z]+\.js)"><\/script>/g,
+    /<script src="([a-z]+\.js)(?:\?v=\w+)?"><\/script>/g,
     (_, path) => "<script>" + read(path) + "</script>",
   );
 if (/<script src=|rel="stylesheet"/.test(html))
