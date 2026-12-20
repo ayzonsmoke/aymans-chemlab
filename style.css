@@ -146,20 +146,31 @@ select:hover,
   isolation: isolate;
   overflow: hidden;
   border-radius: 24px;
-  background:
-    radial-gradient(ellipse at 83% 80%, #10605c, transparent 47%),
-    linear-gradient(110deg, #092f35, #074844);
+  background: linear-gradient(110deg, #092f35, #002e32);
+  min-height: min(23.5vw, 302px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   color: white;
   padding: 34px 4%;
   margin-bottom: 30px;
 }
-.hero > svg {
+.hero > img {
   position: absolute;
   right: 0;
-  top: 0;
-  width: 49%;
-  height: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 51%;
+  height: auto;
+  mask-image: linear-gradient(to right, transparent, black 10%);
   z-index: -1;
+}
+@media (min-width: 641px) and (max-width: 1180px) {
+  .hero > img {
+    mask-image: linear-gradient(to right, transparent, black 10%),
+      linear-gradient(to bottom, transparent, black 7%, black 85%, transparent);
+    mask-composite: intersect;
+  }
 }
 .hero p {
   color: #d0e8e4;
@@ -472,9 +483,6 @@ progress {
     padding-top: 14px;
     margin-bottom: 16px;
   }
-  .hero > svg {
-    width: 46%;
-  }
   .hero p {
     font-size: 15px;
   }
@@ -487,13 +495,15 @@ progress {
 }
 @media (max-width: 640px) {
   .hero {
-    padding: 22px 20px 152px;
+    padding: 22px 20px 0;
   }
-  .hero > svg {
-    height: 155px;
-    top: auto;
-    bottom: 0;
-    width: 100%;
+  .hero > img {
+    position: static;
+    order: 1;
+    transform: none;
+    margin: 8px -20px 0;
+    width: calc(100% + 40px);
+    mask-image: linear-gradient(to bottom, transparent, black 8%);
   }
   .hero p {
     max-width: none;

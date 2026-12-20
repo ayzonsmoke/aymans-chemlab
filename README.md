@@ -1,14 +1,14 @@
 # Ayman’s ChemLab
 
+[![Open Ayman’s ChemLab — AQA A-level Chemistry, with illustrated glassware and mint crystals](chemlab-banner.webp)](https://ayzonsmoke.github.io/aymans-chemlab/)
+
 **[Open ChemLab](https://ayzonsmoke.github.io/aymans-chemlab/)** · [Required practicals](https://ayzonsmoke.github.io/aymans-chemlab/#practicals) · [Download the offline edition](https://github.com/ayzonsmoke/aymans-chemlab/raw/refs/heads/main/standalone.html)
 
 An interactive revision lab for AQA A-level Chemistry (7405), built as a companion to [Ayman’s PhyLab](https://github.com/ayzonsmoke/aymans-phylab). Works offline from local files without accounts, third-party assets or a build step.
 
-![ChemLab library with four illustrated experiments](preview.png)
-
 ## Start exploring
 
-Open `index.html` with `style.css`, `models.js`, `art.js` and `app.js` beside it. For a portable single file, run `node bundle.cjs` and open `standalone.html`.
+Open `index.html` with the CSS, JavaScript and both `chemlab-*.webp` hero sizes beside it. For a portable single file, run `node bundle.cjs` and open `standalone.html`.
 
 - Search **RP9**. With the starting concentrations, record the pH at 12.5, 24.5, 25 and 25.5 cm³. Compare the two weak partners. At 25 cm³, ethanoic acid gives about pH 8.73 and ammonia about 5.28.
 - Search **Continuous monitoring**. Record at 0, 30 and 60 s without changing the other settings. Practical analysis fits ln[A] against time. Expect a gradient of −0.02 s⁻¹ and a half-life near 34.7 s.
